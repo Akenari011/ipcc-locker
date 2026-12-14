@@ -182,9 +182,10 @@ struct PermissionSheet: View {
             let err = (raw["errno"] as? NSNumber)?.int32Value ?? 0
             let title = ok ? "已修改权限" : "chmod 失败"
             let msg = ok ? String(format: "%04o", m) : errnoText(err)
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.notice = Notice(title: title, message: msg)
+                self.notice = Notice(title: title, message: finalMsg)
                 Task { await self.load() }
             }
         }
@@ -219,9 +220,10 @@ struct PermissionSheet: View {
                 msg = "\(errnoText(err))，失败 \(failed) 项"
                 if !first.isEmpty { msg += "\n\(first)" }
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.notice = Notice(title: title, message: msg)
+                self.notice = Notice(title: title, message: finalMsg)
                 Task { await self.load() }
             }
         }
@@ -248,9 +250,10 @@ struct PermissionSheet: View {
                 msg = "\(errnoText(err))，失败 \(failed) 项"
                 if !first.isEmpty { msg += "\n\(first)" }
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.notice = Notice(title: title, message: msg)
+                self.notice = Notice(title: title, message: finalMsg)
                 Task { await self.load() }
             }
         }
@@ -282,9 +285,10 @@ struct PermissionSheet: View {
             } else {
                 msg = errnoText(err)
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.notice = Notice(title: title, message: msg)
+                self.notice = Notice(title: title, message: finalMsg)
                 Task { await self.load() }
             }
         }

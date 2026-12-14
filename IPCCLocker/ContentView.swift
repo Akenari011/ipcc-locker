@@ -461,9 +461,10 @@ struct FileListView: View {
             let title = ok ? "已粘贴" : "粘贴失败"
             var msg = "复制 \(files) 个文件，\(dirs) 个目录 → \((finalPath as NSString).lastPathComponent)"
             if !ok { msg = errnoText(err) }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.model.showNotice(title, msg)
+                self.model.showNotice(title, finalMsg)
                 Task { await self.reload() }
             }
         }
@@ -540,10 +541,11 @@ struct FileListView: View {
                 msg += "，失败：\(errnoText(err))"
                 if !failedPath.isEmpty { msg += "\n\(failedPath)" }
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
                 self.deleteTarget = nil
-                self.model.showNotice(title, msg)
+                self.model.showNotice(title, finalMsg)
                 Task { await self.reload() }
             }
         }
@@ -575,9 +577,10 @@ struct FileListView: View {
                 msg += "，失败 \(failed) 项：\(errnoText(err))"
                 if !first.isEmpty { msg += "\n\(first)" }
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.model.showNotice(title, msg)
+                self.model.showNotice(title, finalMsg)
                 Task { await self.reload() }
             }
         }
@@ -603,9 +606,10 @@ struct FileListView: View {
                 msg += "，失败 \(failed) 项：\(errnoText(err))"
                 if !first.isEmpty { msg += "\n\(first)" }
             }
+            let finalMsg = msg
             await MainActor.run {
                 self.working = false
-                self.model.showNotice(title, msg)
+                self.model.showNotice(title, finalMsg)
                 Task { await self.reload() }
             }
         }

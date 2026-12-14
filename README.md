@@ -37,7 +37,7 @@ hotd0g 给的是**沙盒逃逸 + 指定路径的 sandbox extension**，不是内
 
 ## 构建（GitHub Actions）
 
-仓库内置 `.github/workflows/build.yml`：push / 手动 `workflow_dispatch` 触发，在 `macos-26`（Xcode 26.6）上无签名编译，ad-hoc 签名后打包 `IPCCLocker.ipa`，作为 artifact **IPCCLocker-ipa** 上传。
+仓库内置 `.github/workflows/build.yml`：push / 手动 `workflow_dispatch` 触发，在 `macos-26-intel`（Xcode 26.6）上无签名编译，ad-hoc 签名后打包 `IPCCLocker.ipa`，作为 artifact **IPCCLocker-ipa** 上传。
 
 ```bash
 gh workflow run build.yml
