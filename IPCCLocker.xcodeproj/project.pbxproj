@@ -1,0 +1,370 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E085AEA750166B960CEB016 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32EC087E60E67DA3EA15735D /* ContentView.swift */; };
+		123E7D54F7D3C0D8AB9F4783 /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = F82B61001FBB84A668774812 /* Hotd0gShim.m */; };
+		330AE42B7766B8B3B0991391 /* FileViewers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E5138480FADB5F30CD3592C /* FileViewers.swift */; };
+		37CDF8D192E750998E0223F7 /* IPCCLockerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C4AB261E698E0B78434761 /* IPCCLockerApp.swift */; };
+		51ECB0629AFC49A7712764A1 /* PlistEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DD99965C8E0685AA4E1C7A /* PlistEditor.swift */; };
+		69147B17977F33D77FD4ACFF /* HDManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 48C10BE156F8FD99E61A5C75 /* HDManager.m */; };
+		9949D68E5DF33EF8D98E0EFD /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E6ED002E7771E7F16CAEF23 /* AppModel.swift */; };
+		E59363129C0273576A8DDEF1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574E67FDCC0B52171F53B132 /* Models.swift */; };
+		F671D546D77F8AD56EF28429 /* PermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E68B3951DBD3AE265E42BB7E /* PermissionView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01C4AB261E698E0B78434761 /* IPCCLockerApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IPCCLockerApp.swift; sourceTree = "<group>"; };
+		1E6ED002E7771E7F16CAEF23 /* AppModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		32EC087E60E67DA3EA15735D /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3E5138480FADB5F30CD3592C /* FileViewers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileViewers.swift; sourceTree = "<group>"; };
+		48C10BE156F8FD99E61A5C75 /* HDManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = HDManager.m; sourceTree = "<group>"; };
+		574E67FDCC0B52171F53B132 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		621592BFE0F6F61EB5DC6322 /* Hotd0gShim.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Hotd0gShim.h; sourceTree = "<group>"; };
+		802810D952EC65C7EBA91CF3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A0FF424EA93DBBD0898557E8 /* IPCCLocker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IPCCLocker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1446556F1A6A54F9B56EBB7 /* Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Bridging-Header.h"; sourceTree = "<group>"; };
+		A224BC23527FD493E6B787ED /* HDManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = HDManager.h; sourceTree = "<group>"; };
+		B1DD99965C8E0685AA4E1C7A /* PlistEditor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlistEditor.swift; sourceTree = "<group>"; };
+		E68B3951DBD3AE265E42BB7E /* PermissionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionView.swift; sourceTree = "<group>"; };
+		EC871BE1047FD225A13BE8DF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F82B61001FBB84A668774812 /* Hotd0gShim.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = Hotd0gShim.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		38A48B5F7A394F4377E76A06 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4ABBBF3925B84A83E2D2C2B0 /* IPCCLocker */ = {
+			isa = PBXGroup;
+			children = (
+				1E6ED002E7771E7F16CAEF23 /* AppModel.swift */,
+				A1446556F1A6A54F9B56EBB7 /* Bridging-Header.h */,
+				32EC087E60E67DA3EA15735D /* ContentView.swift */,
+				3E5138480FADB5F30CD3592C /* FileViewers.swift */,
+				A224BC23527FD493E6B787ED /* HDManager.h */,
+				48C10BE156F8FD99E61A5C75 /* HDManager.m */,
+				621592BFE0F6F61EB5DC6322 /* Hotd0gShim.h */,
+				F82B61001FBB84A668774812 /* Hotd0gShim.m */,
+				01C4AB261E698E0B78434761 /* IPCCLockerApp.swift */,
+				802810D952EC65C7EBA91CF3 /* Info.plist */,
+				574E67FDCC0B52171F53B132 /* Models.swift */,
+				E68B3951DBD3AE265E42BB7E /* PermissionView.swift */,
+				B1DD99965C8E0685AA4E1C7A /* PlistEditor.swift */,
+			);
+			name = IPCCLocker;
+			path = IPCCLocker;
+			sourceTree = "<group>";
+		};
+		4DC9DF2CD8CCE1DB93BCEF72 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		53B9B294C5FEA59EACC80FDF = {
+			isa = PBXGroup;
+			children = (
+				7C82FEACF6BDF82200FBE341 /* Products */,
+				4DC9DF2CD8CCE1DB93BCEF72 /* Frameworks */,
+				4ABBBF3925B84A83E2D2C2B0 /* IPCCLocker */,
+			);
+			sourceTree = "<group>";
+		};
+		7C82FEACF6BDF82200FBE341 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0FF424EA93DBBD0898557E8 /* IPCCLocker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		59A18912C93B9F0A61EC14F8 /* IPCCLocker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B4B8DF69E87A4A6AFBCD24DF /* Build configuration list for PBXNativeTarget "IPCCLocker" */;
+			buildPhases = (
+				B1B6C3044E61FAF3A4620502 /* Sources */,
+				38A48B5F7A394F4377E76A06 /* Frameworks */,
+				D7D72FE02298D4F08BD83207 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IPCCLocker;
+			productName = IPCCLocker;
+			productReference = A0FF424EA93DBBD0898557E8 /* IPCCLocker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C528BF8DEA911BFE5CE73BA7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 6538B9FBDDC089B42A9418D1 /* Build configuration list for PBXProject "IPCCLocker" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 53B9B294C5FEA59EACC80FDF;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 7C82FEACF6BDF82200FBE341 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				59A18912C93B9F0A61EC14F8 /* IPCCLocker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D7D72FE02298D4F08BD83207 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B1B6C3044E61FAF3A4620502 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9949D68E5DF33EF8D98E0EFD /* AppModel.swift in Sources */,
+				0E085AEA750166B960CEB016 /* ContentView.swift in Sources */,
+				330AE42B7766B8B3B0991391 /* FileViewers.swift in Sources */,
+				69147B17977F33D77FD4ACFF /* HDManager.m in Sources */,
+				123E7D54F7D3C0D8AB9F4783 /* Hotd0gShim.m in Sources */,
+				37CDF8D192E750998E0223F7 /* IPCCLockerApp.swift in Sources */,
+				E59363129C0273576A8DDEF1 /* Models.swift in Sources */,
+				F671D546D77F8AD56EF28429 /* PermissionView.swift in Sources */,
+				51ECB0629AFC49A7712764A1 /* PlistEditor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6DED3CB6287C4F3E017AC7CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = IPCCLocker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.liyansum.ipcclocker;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "IPCCLocker/Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E068C1F0828E1F2B5D6B6CDC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E4755A159D9835E5CEF52CBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = IPCCLocker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.liyansum.ipcclocker;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "IPCCLocker/Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E829E094969FA31045E94D88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6538B9FBDDC089B42A9418D1 /* Build configuration list for PBXProject "IPCCLocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E068C1F0828E1F2B5D6B6CDC /* Debug */,
+				E829E094969FA31045E94D88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B4B8DF69E87A4A6AFBCD24DF /* Build configuration list for PBXNativeTarget "IPCCLocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DED3CB6287C4F3E017AC7CE /* Release */,
+				E4755A159D9835E5CEF52CBF /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C528BF8DEA911BFE5CE73BA7 /* Project object */;
+}
