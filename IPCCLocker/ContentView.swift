@@ -195,15 +195,15 @@ struct FileListView: View {
 
     @ViewBuilder private var rootLockSection: some View {
         Section {
-            Button {
-                model.applyStatusBarOverride()
+            NavigationLink {
+                StatusBarOverridesView()
             } label: {
-                Label("写入 StatusBarOverrides（主卡 povo）", systemImage: "textformat")
+                Label("状态栏覆写（自定义名称 / 信号 / 备份）", systemImage: "textformat")
             }
         } header: {
             Text("iOS 27 状态栏覆写（StatusBarOverrides）")
         } footer: {
-            Text("写 /var/mobile/Library/SpringBoard/StatusBarOverrides.archive，重启 SpringBoard 后主卡状态栏显示 povo。会先备份 .bak。")
+            Text("写 /var/mobile/Library/SpringBoard/StatusBarOverrides.archive；可自定义名称与信号显示，带备份列表。")
         }
         Section {
             HStack(spacing: 12) {
@@ -736,5 +736,132 @@ struct PromptSheet: View {
             let err = (raw["errno"] as? NSNumber)?.int32Value ?? 0
             errorText = errnoText(err)
         }
+    }
+}
+
+
+// MARK: - iOS 27 StatusBarOverrides
+
+let sbArchivePath = "/var/mobile/Library/SpringBoard/StatusBarOverrides.archive"
+let sbTemplateB64 = "YnBsaXN0MDDUAQIDBAUGQkVZJGFyY2hpdmVyWCRvYmplY3RzVCR0b3BYJHZlcnNpb25fEA9OU0tleWVkQXJjaGl2ZXKqBwgPExQsNTg7PlUkbnVsbNMJCgsMDQ5WJGNsYXNzXXN0YXR1c0JhckRhdGFfECdzdXBwcmVzc2VkQmFja2dyb3VuZEFjdGl2aXR5SWRlbnRpZmllcnOACIACgAnSCRAREl1jZWxsdWxhckVudHJ5gAaABFRwb3Zv3xARCRUWFxgZGhscHR4fICEiIyQlJicoKSonJykpJycrKCYpJ1tiYWRnZVN0cmluZ18QFWNhbGxGb3J3YXJkaW5nRW5hYmxlZF8QD2Nyb3NzZmFkZVN0cmluZ18QD2Rpc3BsYXlSYXdWYWx1ZVdlbmFibGVkXxATaXNCb290c3RyYXBDZWxsdWxhcl8QEWxvd0RhdGFNb2RlQWN0aXZlXxASbnVtYmVyU2hhcmluZ1N0YXRlWHJhd1ZhbHVlXxAUc2hvd3NTT1NXaGVuRGlzYWJsZWRcc29zQXZhaWxhYmxlVnN0YXR1c1ZzdHJpbmdcc3VmZml4U3RyaW5nVHR5cGVfEBJ3aWZpQ2FsbGluZ0VuYWJsZWSABQAIgAMQAAkQBdItLi8wWCRjbGFzc2VzWiRjbGFzc25hbWWlMDEyMzRfEBxTVFN0YXR1c0JhckRhdGFDZWxsdWxhckVudHJ5XxAbU1RTdGF0dXNCYXJEYXRhTmV0d29ya0VudHJ5XxAbU1RTdGF0dXNCYXJEYXRhSW50ZWdlckVudHJ5XxAUU1RTdGF0dXNCYXJEYXRhRW50cnlYTlNPYmplY3TSLS42N6I3NF8QD1NUU3RhdHVzQmFyRGF0YdItLjk6ojo0VU5TU2V00i0uPD2iPTRfEC5fU0JTeXN0ZW1TdGF0dXNTdGF0dXNCYXJPdmVycmlkZXNBcmNoaXZlUmVjb3Jk0gk/QEFaTlMub2JqZWN0c4AHoNFDRFRyb290gAESAAGGoAAIABEAGwAkACkAMgBEAE8AVQBcAGMAcQCbAJ0AnwChAKYAtAC2ALgAvQDiAO4BBgEYASoBMgFIAVwBcQF6AZEBngGlAawBuQG+AdMB1QHWAdcB2QHbAdwB3gHjAewB9wH9AhwCOgJYAm8CeAJ9AoACkgKXApoCoAKlAqgC2QLeAukC6wLsAu8C9AL2AAAAAAAAAgEAAAAAAAAARgAAAAAAAAAAAAAAAAAAAvs="
+
+func sbBackupDir() -> URL {
+    let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    let d = base.appendingPathComponent("StatusBarBackups", isDirectory: true)
+    try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+    return d
+}
+
+func sbBackupFiles() -> [URL] {
+    let d = sbBackupDir()
+    let list = (try? FileManager.default.contentsOfDirectory(at: d, includingPropertiesForKeys: nil)) ?? []
+    return list.sorted { $0.lastPathComponent > $1.lastPathComponent }
+}
+
+func sbBuildArchive(name: String, bars: Int?, networkType: Int?) -> Data? {
+    guard let tpl = Data(base64Encoded: sbTemplateB64) else { return nil }
+    var fmt = PropertyListSerialization.PropertyListFormat.binary
+    guard var root = (try? PropertyListSerialization.propertyList(from: tpl, options: [], format: &fmt)) as? [String: Any],
+          var objs = root["$objects"] as? [Any],
+          objs.count >= 5,
+          var entry = objs[4] as? [String: Any] else { return nil }
+    objs[3] = name
+    if let bars = bars { entry["displayValue"] = max(0, min(5, bars)) }
+    entry["type"] = networkType ?? 0
+    objs[4] = entry
+    root["$objects"] = objs
+    return try? PropertyListSerialization.data(fromPropertyList: root, options: 0, format: .binary)
+}
+
+func sbApply(name: String, bars: Int?, networkType: Int?) -> String {
+    var out = ""
+    let g = hd_fid_grant("/private/var/mobile/Library") as? [String: Any] ?? [:]
+    out += "grantLibrary=\((g["ok"] as? Bool) ?? false)
+"
+    let rd = hd_read(sbArchivePath, 0, 16 * 1024 * 1024) as? [String: Any] ?? [:]
+    if (rd["ok"] as? Bool) == true, let old = rd["data"] as? Data, !old.isEmpty {
+        let f = DateFormatter(); f.dateFormat = "yyyyMMdd-HHmmss"
+        let u = sbBackupDir().appendingPathComponent("StatusBarOverrides-\(f.string(from: Date())).archive")
+        if (try? old.write(to: u)) != nil { out += "已备份 \(old.count) 字节
+" } else { out += "备份失败
+" }
+    } else {
+        out += "原文件不存在或读取失败，无备份
+"
+    }
+    guard let data = sbBuildArchive(name: name, bars: bars, networkType: networkType) else { out += "生成 archive 失败"; return out }
+    let w = hd_write_file(sbArchivePath, data, 0o644) as? [String: Any] ?? [:]
+    out += "write ok=\((w["ok"] as? Bool) ?? false) bytes=\(data.count) errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)
+重启后生效"
+    return out
+}
+
+func sbRestore(url: URL) -> String {
+    guard let data = try? Data(contentsOf: url) else { return "读取备份失败" }
+    _ = hd_fid_grant("/private/var/mobile/Library")
+    let w = hd_write_file(sbArchivePath, data, 0o644) as? [String: Any] ?? [:]
+    return ((w["ok"] as? Bool) ?? false) ? "已恢复 \(data.count) 字节，重启生效" : "恢复失败 errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)"
+}
+
+struct StatusBarOverridesView: View {
+    @State private var name = "povo"
+    @State private var barsText = "4"
+    @State private var typeText = "10"
+    @State private var msg: String?
+    @State private var working = false
+
+    var body: some View {
+        Form {
+            Section("运营商名称") {
+                TextField("名称", text: $name)
+                    .autocorrectionDisabled(true)
+                    .textInputAutocapitalization(.never)
+            }
+            Section("信号/制式显示（可留空）") {
+                TextField("信号格数 0-4", text: $barsText).keyboardType(.numberPad)
+                TextField("网络制式代码（10=5G, 8=LTE）", text: $typeText).keyboardType(.numberPad)
+            }
+            Section {
+                Button(working ? "写入中…" : "生成并写入 StatusBarOverrides") {
+                    working = true
+                    let n = name
+                    let b = Int(barsText.trimmingCharacters(in: .whitespaces))
+                    let t = Int(typeText.trimmingCharacters(in: .whitespaces))
+                    Task.detached(priority: .userInitiated) {
+                        let m = sbApply(name: n, bars: b, networkType: t)
+                        await MainActor.run { msg = m; working = false }
+                    }
+                }.disabled(working)
+            }
+            if let m = msg { Section("结果") { Text(m).font(.system(.footnote, design: .monospaced)) } }
+            Section { NavigationLink("备份列表", destination: StatusBarBackupsView()) }
+        }
+        .navigationTitle("状态栏覆写")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct StatusBarBackupsView: View {
+    @State private var items: [URL] = []
+    @State private var msg: String?
+
+    var body: some View {
+        List {
+            if items.isEmpty { Text("暂无备份") }
+            ForEach(items, id: \.self) { u in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(u.lastPathComponent).font(.footnote)
+                    Text("\((try? Data(contentsOf: u).count) ?? 0) 字节").font(.caption).foregroundStyle(.secondary)
+                    Button("恢复这个备份") { msg = sbRestore(url: u) }
+                }
+            }
+            .onDelete { idx in
+                for i in idx { try? FileManager.default.removeItem(at: items[i]) }
+                items = sbBackupFiles()
+            }
+            if let m = msg { Text(m).font(.footnote) }
+        }
+        .navigationTitle("备份列表")
+        .onAppear { items = sbBackupFiles() }
     }
 }
