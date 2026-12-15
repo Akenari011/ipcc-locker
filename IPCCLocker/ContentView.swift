@@ -772,7 +772,7 @@ func sbBuildArchive(name: String, bars: Int?, networkType: Int?) -> Data? {
     entry["type"] = networkType ?? 0
     objs[4] = entry
     root["$objects"] = objs
-    return try? PropertyListSerialization.data(fromPropertyList: root, options: 0, format: .binary)
+    return try? PropertyListSerialization.data(fromPropertyList: root, format: .binary, options: 0)
 }
 
 func sbApply(name: String, bars: Int?, networkType: Int?) -> String {
@@ -830,7 +830,7 @@ func sbBuildArchiveTwo(primaryName: String, primaryBadge: String?, bars: Int?, n
         if var d = objs[2] as? [String: Any] { d.removeValue(forKey: "secondaryCellularEntry"); objs[2] = d }
     }
     root["$objects"] = objs
-    return try? PropertyListSerialization.data(fromPropertyList: root, options: 0, format: .binary)
+    return try? PropertyListSerialization.data(fromPropertyList: root, format: .binary, options: 0)
 }
 
 func sbApply2(name: String, primaryBadge: String?, bars: Int?, networkType: Int?, secondName: String?, secondaryBadge: String?, secondBars: Int?, secondNetworkType: Int?) -> String {
