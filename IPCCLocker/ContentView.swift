@@ -811,8 +811,8 @@ func sbBuildArchiveTwo(primaryName: String, primaryBadge: String?, bars: Int?, n
         if let v = objs[i] as? String {
             if v == "__PRIMARY__" { objs[i] = primaryName }
             else if v == "__SECONDARY__" { objs[i] = secondaryName ?? "" }
-            else if v == "__BADGE1__" { objs[i] = primaryBadge ?? "" }
-            else if v == "__BADGE2__" { objs[i] = secondaryBadge ?? "" }
+            else if v == "__BADGE1" { objs[i] = primaryBadge ?? "" }
+            else if v == "__BADGE2" { objs[i] = secondaryBadge ?? "" }
         }
     }
     if var e = objs[5] as? [String: Any] {
