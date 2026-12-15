@@ -221,6 +221,7 @@ final class PlistDocument: ObservableObject {
     @Published var root: PlistValue
     @Published var binary: Bool
     @Published var dirty: Bool = false
+    var filePath: String = ""
 
     init(root: PlistValue = .dict([]), binary: Bool = false) {
         self.root = root
@@ -231,6 +232,10 @@ final class PlistDocument: ObservableObject {
         self.root = root
         self.binary = binary
         self.dirty = false
+    }
+
+    func saveNow() -> PlistSaveResult {
+        PlistLoadResult.save(root: root, binary: binary, path: filePath)
     }
 
     func value(at path: [PIndex]) -> PlistValue? {
@@ -462,6 +467,7 @@ struct PlistEditorView: View {
         let res = await Task.detached(priority: .userInitiated) { PlistLoadResult.load(path: p) }.value
         if res.ok {
             doc.replace(root: res.root, binary: res.binary)
+            doc.filePath = p
         } else {
             loadError = res.error
         }
@@ -681,15 +687,28 @@ struct StringEditor: View {
         _text = State(initialValue: initial)
     }
 
+    @State private var message: String?
+
     var body: some View {
-        TextField("字符串值", text: $text, axis: .vertical)
-            .font(.system(.body, design: .monospaced))
-            .autocorrectionDisabled(true)
-            .textInputAutocapitalization(.never)
-            .lineLimit(1...5)
-            .onChange(of: text) { _, newValue in
-                doc.setValue(.string(newValue), at: path)
+        VStack(alignment: .leading, spacing: 8) {
+            TextField("字符串值", text: $text, axis: .vertical)
+                .font(.system(.body, design: .monospaced))
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.never)
+                .lineLimit(1...5)
+                .onChange(of: text) { _, newValue in
+                    doc.setValue(.string(newValue), at: path)
+                }
+            Button("写回并立即保存到文件") {
+                doc.setValue(.string(text), at: path)
+                let r = doc.saveNow()
+                if r.ok { doc.dirty = false }
+                message = r.ok ? "已保存（\(r.message)）" : "保存失败：\(r.message)"
             }
+            if let m = message {
+                Text(m).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
     }
 }
 
