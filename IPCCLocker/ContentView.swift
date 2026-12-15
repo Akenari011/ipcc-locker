@@ -194,12 +194,14 @@ struct FileListView: View {
     }
 
     @ViewBuilder private var rootLockSection: some View {
-        Section("iOS 27 状态栏覆写（StatusBarOverrides）") {
+        Section {
             Button {
                 model.applyStatusBarOverride()
             } label: {
                 Label("写入 StatusBarOverrides（主卡 povo）", systemImage: "textformat")
             }
+        } header: {
+            Text("iOS 27 状态栏覆写（StatusBarOverrides）")
         } footer: {
             Text("写 /var/mobile/Library/SpringBoard/StatusBarOverrides.archive，重启 SpringBoard 后主卡状态栏显示 povo。会先备份 .bak。")
         }
