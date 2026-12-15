@@ -672,14 +672,24 @@ struct StringEditor: View {
     @ObservedObject var doc: PlistDocument
     let path: [PIndex]
     let initial: String
+    @State private var text: String
+
+    init(doc: PlistDocument, path: [PIndex], initial: String) {
+        self.doc = doc
+        self.path = path
+        self.initial = initial
+        _text = State(initialValue: initial)
+    }
 
     var body: some View {
-        TextEditor(text: Binding(get: { doc.string(at: path) ?? "" },
-                                 set: { doc.setValue(.string($0), at: path) }))
+        TextField("字符串值", text: $text, axis: .vertical)
             .font(.system(.body, design: .monospaced))
             .autocorrectionDisabled(true)
             .textInputAutocapitalization(.never)
-            .frame(minHeight: 140)
+            .lineLimit(1...5)
+            .onChange(of: text) { _, newValue in
+                doc.setValue(.string(newValue), at: path)
+            }
     }
 }
 
@@ -823,6 +833,7 @@ struct AddKeySheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var key = ""
     @State private var type: PlistType = .string
+    @State private var value = ""
     @State private var errorText: String?
 
     var body: some View {
@@ -839,6 +850,14 @@ struct AddKeySheet: View {
                         ForEach(PlistType.allCases) { t in
                             Text(t.rawValue).tag(t)
                         }
+                    }
+                }
+                if type == .string {
+                    Section("字符串值") {
+                        TextField("值（可直接填）", text: $value)
+                            .disableAutocorrection(true)
+                            .textInputAutocapitalization(.never)
+                            .font(.system(.body, design: .monospaced))
                     }
                 }
                 if let e = errorText {
@@ -858,6 +877,9 @@ struct AddKeySheet: View {
                         if let err = doc.addKey(key, type: type, in: dictPath) {
                             errorText = err
                         } else {
+                            if type == .string, !value.isEmpty {
+                                doc.setValue(.string(value), at: dictPath + [.key(key)])
+                            }
                             dismiss()
                         }
                     }
