@@ -112,4 +112,31 @@ final class AppModel: ObservableObject {
         }
         return lines.joined(separator: "\n")
     }
+
+    func applyStatusBarOverride() {
+        let b64 = "YnBsaXN0MDDUAQIDBAUGQkVZJGFyY2hpdmVyWCRvYmplY3RzVCR0b3BYJHZlcnNpb25fEA9OU0tleWVkQXJjaGl2ZXKqBwgPExQsNTg7PlUkbnVsbNMJCgsMDQ5WJGNsYXNzXXN0YXR1c0JhckRhdGFfECdzdXBwcmVzc2VkQmFja2dyb3VuZEFjdGl2aXR5SWRlbnRpZmllcnOACIACgAnSCRAREl1jZWxsdWxhckVudHJ5gAaABFRwb3Zv3xARCRUWFxgZGhscHR4fICEiIyQlJicoKSonJykpJycrKCYpJ1tiYWRnZVN0cmluZ18QFWNhbGxGb3J3YXJkaW5nRW5hYmxlZF8QD2Nyb3NzZmFkZVN0cmluZ18QD2Rpc3BsYXlSYXdWYWx1ZVdlbmFibGVkXxATaXNCb290c3RyYXBDZWxsdWxhcl8QEWxvd0RhdGFNb2RlQWN0aXZlXxASbnVtYmVyU2hhcmluZ1N0YXRlWHJhd1ZhbHVlXxAUc2hvd3NTT1NXaGVuRGlzYWJsZWRcc29zQXZhaWxhYmxlVnN0YXR1c1ZzdHJpbmdcc3VmZml4U3RyaW5nVHR5cGVfEBJ3aWZpQ2FsbGluZ0VuYWJsZWSABQAIgAMQAAkQBdItLi8wWCRjbGFzc2VzWiRjbGFzc25hbWWlMDEyMzRfEBxTVFN0YXR1c0JhckRhdGFDZWxsdWxhckVudHJ5XxAbU1RTdGF0dXNCYXJEYXRhTmV0d29ya0VudHJ5XxAbU1RTdGF0dXNCYXJEYXRhSW50ZWdlckVudHJ5XxAUU1RTdGF0dXNCYXJEYXRhRW50cnlYTlNPYmplY3TSLS42N6I3NF8QD1NUU3RhdHVzQmFyRGF0YdItLjk6ojo0VU5TU2V00i0uPD2iPTRfEC5fU0JTeXN0ZW1TdGF0dXNTdGF0dXNCYXJPdmVycmlkZXNBcmNoaXZlUmVjb3Jk0gk/QEFaTlMub2JqZWN0c4AHoNFDRFRyb290gAESAAGGoAAIABEAGwAkACkAMgBEAE8AVQBcAGMAcQCbAJ0AnwChAKYAtAC2ALgAvQDiAO4BBgEYASoBMgFIAVwBcAXkBegGPAZwBowGqAbcBvAHBAdYB2AHZAdsB3QHfAeEB4wHmAe8B+gIAAh8CPQJbAnICewKAAoMClQKaAp0CowKoAqsC3ALhAuwC7gLvAvIC9wL5AAAAAAAAAgEAAAAAAAAARgAAAAAAAAAAAAAAAAAAAvs="
+        Task.detached(priority: .userInitiated) { [weak self] in
+            var msg = ""
+            let g = hd_fid_grant("/private/var/mobile/Library") as? [String: Any] ?? [:]
+            let gok = (g["ok"] as? Bool) ?? false
+            let gp = (g["resolved"] as? String) ?? ""
+            msg += "grantLibrary=\(gok) resolved=\(gp)\n"
+            let path = "/private/var/mobile/Library/SpringBoard/StatusBarOverrides.archive"
+            let st = hd_stat_full(path) as? [String: Any] ?? [:]
+            let exists = (st["exists"] as? Bool) ?? false
+            msg += "exists=\(exists) mode=\(st["octal"] ?? "-") size=\(st["size"] ?? 0)\n"
+            if exists {
+                let cp = hd_copy_path(path, path + ".bak") as? [String: Any] ?? [:]
+                msg += "backup ok=\((cp["ok"] as? Bool) ?? false)\n"
+            }
+            let data = Data(base64Encoded: b64) ?? Data()
+            let w = hd_write_file(path, data, 0o644) as? [String: Any] ?? [:]
+            let wok = (w["ok"] as? Bool) ?? false
+            msg += "write ok=\(wok) bytes=\(data.count) errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)"
+            DispatchQueue.main.async {
+                self?.appendLog("statusbar override: " + msg)
+                self?.showNotice("StatusBarOverrides", msg)
+            }
+        }
+    }
 }
