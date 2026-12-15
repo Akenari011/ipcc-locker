@@ -851,6 +851,13 @@ func sbApply2(name: String, primaryBadge: String?, bars: Int?, networkType: Int?
     return out
 }
 
+func sbDeleteStatusBarOverride() -> String {
+    _ = hd_fid_grant("/private/var/mobile/Library")
+    let r = hd_delete_path(sbArchivePath) as? [String: Any] ?? [:]
+    let ok = (r["ok"] as? Bool) ?? false
+    return ok ? "已删除 StatusBarOverrides.archive，重启后恢复原样" : "删除失败 errno=\((r["errno"] as? NSNumber)?.intValue ?? 0)"
+}
+
 func sbClearStatusBarOverride() -> String {
     _ = hd_fid_grant("/private/var/mobile/Library")
     guard let d = Data(base64Encoded: sbResetB64) else { return "reset archive 缺失" }
@@ -911,6 +918,12 @@ struct StatusBarOverridesView: View {
                 Button("清除状态栏覆写（恢复原样）") {
                     Task.detached(priority: .userInitiated) {
                         let m = sbClearStatusBarOverride()
+                        await MainActor.run { msg = m }
+                    }
+                }
+                Button("彻底清除：删除 StatusBarOverrides.archive") {
+                    Task.detached(priority: .userInitiated) {
+                        let m = sbDeleteStatusBarOverride()
                         await MainActor.run { msg = m }
                     }
                 }
