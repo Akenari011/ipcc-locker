@@ -745,6 +745,8 @@ struct PromptSheet: View {
 let sbArchivePath = "/var/mobile/Library/SpringBoard/StatusBarOverrides.archive"
 let sbTemplateB64 = "YnBsaXN0MDDUAQIDBAUGQkVZJGFyY2hpdmVyWCRvYmplY3RzVCR0b3BYJHZlcnNpb25fEA9OU0tleWVkQXJjaGl2ZXKqBwgPExQsNTg7PlUkbnVsbNMJCgsMDQ5WJGNsYXNzXXN0YXR1c0JhckRhdGFfECdzdXBwcmVzc2VkQmFja2dyb3VuZEFjdGl2aXR5SWRlbnRpZmllcnOACIACgAnSCRAREl1jZWxsdWxhckVudHJ5gAaABFRwb3Zv3xARCRUWFxgZGhscHR4fICEiIyQlJicoKSonJykpJycrKCYpJ1tiYWRnZVN0cmluZ18QFWNhbGxGb3J3YXJkaW5nRW5hYmxlZF8QD2Nyb3NzZmFkZVN0cmluZ18QD2Rpc3BsYXlSYXdWYWx1ZVdlbmFibGVkXxATaXNCb290c3RyYXBDZWxsdWxhcl8QEWxvd0RhdGFNb2RlQWN0aXZlXxASbnVtYmVyU2hhcmluZ1N0YXRlWHJhd1ZhbHVlXxAUc2hvd3NTT1NXaGVuRGlzYWJsZWRcc29zQXZhaWxhYmxlVnN0YXR1c1ZzdHJpbmdcc3VmZml4U3RyaW5nVHR5cGVfEBJ3aWZpQ2FsbGluZ0VuYWJsZWSABQAIgAMQAAkQBdItLi8wWCRjbGFzc2VzWiRjbGFzc25hbWWlMDEyMzRfEBxTVFN0YXR1c0JhckRhdGFDZWxsdWxhckVudHJ5XxAbU1RTdGF0dXNCYXJEYXRhTmV0d29ya0VudHJ5XxAbU1RTdGF0dXNCYXJEYXRhSW50ZWdlckVudHJ5XxAUU1RTdGF0dXNCYXJEYXRhRW50cnlYTlNPYmplY3TSLS42N6I3NF8QD1NUU3RhdHVzQmFyRGF0YdItLjk6ojo0VU5TU2V00i0uPD2iPTRfEC5fU0JTeXN0ZW1TdGF0dXNTdGF0dXNCYXJPdmVycmlkZXNBcmNoaXZlUmVjb3Jk0gk/QEFaTlMub2JqZWN0c4AHoNFDRFRyb290gAESAAGGoAAIABEAGwAkACkAMgBEAE8AVQBcAGMAcQCbAJ0AnwChAKYAtAC2ALgAvQDiAO4BBgEYASoBMgFIAVwBcQF6AZEBngGlAawBuQG+AdMB1QHWAdcB2QHbAdwB3gHjAewB9wH9AhwCOgJYAm8CeAJ9AoACkgKXApoCoAKlAqgC2QLeAukC6wLsAu8C9AL2AAAAAAAAAgEAAAAAAAAARgAAAAAAAAAAAAAAAAAAAvs="
 
+let sbTemplateTwoB64 = "YnBsaXN0MDDUAQIDBAUGSk1ZJGFyY2hpdmVyWCRvYmplY3RzVCR0b3BYJHZlcnNpb25fEA9OU0tleWVkQXJjaGl2ZXKsBwgPFRYxMjQ9QENGVSRudWxs0wkKCwwNDlYkY2xhc3Ndc3RhdHVzQmFyRGF0YV8QJ3N1cHByZXNzZWRCYWNrZ3JvdW5kQWN0aXZpdHlJZGVudGlmaWVyc4AKgAKAC9MJEBESExRdY2VsbHVsYXJFbnRyeV8QFnNlY29uZGFyeUNlbGx1bGFyRW50cnmACIAEgAZbX19QUklNQVJZX1/fEBIJFxgZGhscHR4fICEiIyQlJicoKSorLC0uKiosLCoqLyspMCpbYmFkZ2VTdHJpbmdfEBVjYWxsRm9yd2FyZGluZ0VuYWJsZWRfEA9jcm9zc2ZhZGVTdHJpbmdfEA9kaXNwbGF5UmF3VmFsdWVcZGlzcGxheVZhbHVlV2VuYWJsZWRfEBNpc0Jvb3RzdHJhcENlbGx1bGFyXxARbG93RGF0YU1vZGVBY3RpdmVfEBJudW1iZXJTaGFyaW5nU3RhdGVYcmF3VmFsdWVfEBRzaG93c1NPU1doZW5EaXNhYmxlZFxzb3NBdmFpbGFibGVWc3RhdHVzVnN0cmluZ1xzdWZmaXhTdHJpbmdUdHlwZV8QEndpZmlDYWxsaW5nRW5hYmxlZIAHAAiAAxAAEAQJEAUQCl1fX1NFQ09OREFSWV9f3xASCRcYGRobHB0eHyAhIiMkJSYnKCkqMywtLioqLCwqKi8zKTAqgAXSNTY3OFgkY2xhc3Nlc1okY2xhc3NuYW1lpTg5Ojs8XxAcU1RTdGF0dXNCYXJEYXRhQ2VsbHVsYXJFbnRyeV8QG1NUU3RhdHVzQmFyRGF0YU5ldHdvcmtFbnRyeV8QG1NUU3RhdHVzQmFyRGF0YUludGVnZXJFbnRyeV8QFFNUU3RhdHVzQmFyRGF0YUVudHJ5WE5TT2JqZWN00jU2Pj+iPzxfEA9TVFN0YXR1c0JhckRhdGHSNTZBQqJCPFVOU1NldNI1NkRFokU8XxAuX1NCU3lzdGVtU3RhdHVzU3RhdHVzQmFyT3ZlcnJpZGVzQXJjaGl2ZVJlY29yZNIJR0hJWk5TLm9iamVjdHOACaDRS0xUcm9vdIABEgABhqAACAARABsAJAApADIARABRAFcAXgBlAHMAnQCfAKEAowCqALgA0QDTANUA1wDjAQoBFgEuAUABUgFfAWcBfQGRAaYBrwHGAdMB2gHhAe4B8wIIAgoCCwIMAg4CEAISAhMCFQIXAiUCTAJOAlMCXAJnAm0CjAKqAsgC3wLoAu0C8AMCAwcDCgMQAxUDGANJA04DWQNbA1wDXwNkA2YAAAAAAAACAQAAAAAAAABOAAAAAAAAAAAAAAAAAAADaw=="
+let sbResetB64 = "YnBsaXN0MDDUAQIDBAUGISRZJGFyY2hpdmVyWCRvYmplY3RzVCR0b3BYJHZlcnNpb25fEA9OU0tleWVkQXJjaGl2ZXKnBwgPERcaHVUkbnVsbNMJCgsMDQ5WJGNsYXNzXXN0YXR1c0JhckRhdGFfECdzdXBwcmVzc2VkQmFja2dyb3VuZEFjdGl2aXR5SWRlbnRpZmllcnOABYACgAbRCRCAA9ISExQVWCRjbGFzc2VzWiRjbGFzc25hbWWiFRZfEA9TVFN0YXR1c0JhckRhdGFYTlNPYmplY3TSEhMYGaIZFlVOU1NldNISExscohwWXxAuX1NCU3lzdGVtU3RhdHVzU3RhdHVzQmFyT3ZlcnJpZGVzQXJjaGl2ZVJlY29yZNIJHh8gWk5TLm9iamVjdHOABKDRIiNUcm9vdIABEgABhqAACAARABsAJAApADIARABMAFIAWQBgAG4AmACaAJwAngChAKMAqACxALwAvwDRANoA3wDiAOgA7QDwASEBJgExATMBNAE3ATwBPgAAAAAAAAIBAAAAAAAAACUAAAAAAAAAAAAAAAAAAAFD"
 func sbBackupDir() -> URL {
     let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     let d = base.appendingPathComponent("StatusBarBackups", isDirectory: true)
@@ -803,23 +805,93 @@ func sbRestore(url: URL) -> String {
     return ((w["ok"] as? Bool) ?? false) ? "已恢复 \(data.count) 字节，重启生效" : "恢复失败 errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)"
 }
 
+func sbBuildArchiveTwo(primaryName: String, secondaryName: String, bars: Int?, networkType: Int?, secondaryBars: Int?, secondaryNetworkType: Int?) -> Data? {
+    guard let tpl = Data(base64Encoded: sbTemplateTwoB64) else { return nil }
+    var fmt = PropertyListSerialization.PropertyListFormat.binary
+    guard var root = (try? PropertyListSerialization.propertyList(from: tpl, options: [], format: &fmt)) as? [String: Any],
+          var objs = root["$objects"] as? [Any],
+          objs.count >= 7 else { return nil }
+    for i in 0..<objs.count {
+        if let v = objs[i] as? String {
+            if v == "__PRIMARY__" { objs[i] = primaryName }
+            else if v == "__SECONDARY__" { objs[i] = secondaryName }
+        }
+    }
+    if var e = objs[4] as? [String: Any] {
+        e["displayValue"] = max(0, min(5, bars ?? 4))
+        e["type"] = networkType ?? 10
+        objs[4] = e
+    }
+    if var e = objs[6] as? [String: Any] {
+        e["displayValue"] = max(0, min(5, secondaryBars ?? 4))
+        e["type"] = secondaryNetworkType ?? 10
+        objs[6] = e
+    }
+    root["$objects"] = objs
+    return try? PropertyListSerialization.data(fromPropertyList: root, options: 0, format: .binary)
+}
+
+func sbApply2(name: String, bars: Int?, networkType: Int?, secondName: String?, secondBars: Int?, secondNetworkType: Int?) -> String {
+    var out = ""
+    let g = hd_fid_grant("/private/var/mobile/Library") as? [String: Any] ?? [:]
+    out += "grantLibrary=\((g["ok"] as? Bool) ?? false)
+"
+    let rd = hd_read(sbArchivePath, 0, 16 * 1024 * 1024) as? [String: Any] ?? [:]
+    if (rd["ok"] as? Bool) == true, let old = rd["data"] as? Data, !old.isEmpty {
+        let f = DateFormatter(); f.dateFormat = "yyyyMMdd-HHmmss"
+        let u = sbBackupDir().appendingPathComponent("StatusBarOverrides-\(f.string(from: Date())).archive")
+        if (try? old.write(to: u)) != nil { out += "已备份 \(old.count) 字节
+" } else { out += "备份失败
+" }
+    } else { out += "原文件不存在或读取失败，无备份
+" }
+    let data: Data?
+    if let sn = secondName, !sn.isEmpty {
+        data = sbBuildArchiveTwo(primaryName: name, secondaryName: sn, bars: bars, networkType: networkType, secondaryBars: secondBars, secondaryNetworkType: secondNetworkType)
+    } else {
+        data = sbBuildArchive(name: name, bars: bars, networkType: networkType)
+    }
+    guard let d = data else { out += "生成 archive 失败"; return out }
+    let w = hd_write_file(sbArchivePath, d, 0o644) as? [String: Any] ?? [:]
+    out += "write ok=\((w["ok"] as? Bool) ?? false) bytes=\(d.count) errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)
+重启后生效"
+    return out
+}
+
+func sbClearStatusBarOverride() -> String {
+    _ = hd_fid_grant("/private/var/mobile/Library")
+    guard let d = Data(base64Encoded: sbResetB64) else { return "reset archive 缺失" }
+    let w = hd_write_file(sbArchivePath, d, 0o644) as? [String: Any] ?? [:]
+    return ((w["ok"] as? Bool) ?? false) ? "已清除状态栏覆写（reset archive \(d.count) 字节），重启后恢复原样" : "清除失败 errno=\((w["errno"] as? NSNumber)?.intValue ?? 0)"
+}
+
 struct StatusBarOverridesView: View {
     @State private var name = "povo"
     @State private var barsText = "4"
     @State private var typeText = "10"
+    @State private var name2 = ""
+    @State private var bars2Text = "4"
+    @State private var type2Text = "10"
     @State private var msg: String?
     @State private var working = false
 
     var body: some View {
         Form {
-            Section("运营商名称") {
+            Section("主卡运营商名称") {
                 TextField("名称", text: $name)
                     .autocorrectionDisabled(true)
                     .textInputAutocapitalization(.never)
             }
-            Section("信号/制式显示（可留空）") {
+            Section("主卡 信号/制式显示") {
                 TextField("信号格数 0-4", text: $barsText).keyboardType(.numberPad)
                 TextField("网络制式代码（10=5G, 8=LTE）", text: $typeText).keyboardType(.numberPad)
+            }
+            Section("副卡（名称留空 = 不改）") {
+                TextField("副卡名称", text: $name2)
+                    .autocorrectionDisabled(true)
+                    .textInputAutocapitalization(.never)
+                TextField("副卡信号格数 0-4", text: $bars2Text).keyboardType(.numberPad)
+                TextField("副卡网络制式代码", text: $type2Text).keyboardType(.numberPad)
             }
             Section {
                 Button(working ? "写入中…" : "生成并写入 StatusBarOverrides") {
@@ -827,14 +899,25 @@ struct StatusBarOverridesView: View {
                     let n = name
                     let b = Int(barsText.trimmingCharacters(in: .whitespaces))
                     let t = Int(typeText.trimmingCharacters(in: .whitespaces))
+                    let sn = name2.trimmingCharacters(in: .whitespaces)
+                    let sb2 = Int(bars2Text.trimmingCharacters(in: .whitespaces))
+                    let st2 = Int(type2Text.trimmingCharacters(in: .whitespaces))
                     Task.detached(priority: .userInitiated) {
-                        let m = sbApply(name: n, bars: b, networkType: t)
+                        let m = sbApply2(name: n, bars: b, networkType: t, secondName: sn.isEmpty ? nil : sn, secondBars: sb2, secondNetworkType: st2)
                         await MainActor.run { msg = m; working = false }
                     }
                 }.disabled(working)
             }
             if let m = msg { Section("结果") { Text(m).font(.system(.footnote, design: .monospaced)) } }
             Section { NavigationLink("备份列表", destination: StatusBarBackupsView()) }
+            Section {
+                Button("清除状态栏覆写（恢复原样）") {
+                    Task.detached(priority: .userInitiated) {
+                        let m = sbClearStatusBarOverride()
+                        await MainActor.run { msg = m }
+                    }
+                }
+            }
         }
         .navigationTitle("状态栏覆写")
         .navigationBarTitleDisplayMode(.inline)
